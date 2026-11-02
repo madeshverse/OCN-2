@@ -69,15 +69,13 @@ Key points:
 
 ## TABULATION LASER Characteristics (1310 nm)
 
-| Forward Voltage \(V_f\) (V) | Forward Current \(I_f\) (mA) |
-|-----------------------------|------------------------------|
-|                             |                              |
-|                             |                              |
-|                             |                              |
+ <img width="1204" height="1600" alt="image" src="https://github.com/user-attachments/assets/c52a2a56-63eb-493a-b7f9-0806bef8ca7e" />
+
 ---
 
 ## MODEL GRAPH
-*(Insert IV characteristics graph and optical power plots here)*
+<img width="1522" height="1600" alt="image" src="https://github.com/user-attachments/assets/9422b491-9309-4f2d-938c-5f4fc0a66008" />
+
 
 ---
 
