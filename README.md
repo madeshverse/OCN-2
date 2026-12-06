@@ -1,84 +1,103 @@
-# Voltage---Current-Characteristics-of-LED/LASER
-# Fiber Optic LED and LASER Characteristics
+# Experimental-verification-of-various-Fiber-losses--Propagation-Loss-Bend-Loss
+# Propagation and Bending Losses in Plastic Fiber
 
 ## AIM
-- To study and plot the V-I characteristics of fiber optic LED (850 nm) source for the CW.  
-- To study  and plot the V-I characteristics of fiber optic LASER (1310 nm) source for the CW.  
+To measure propagation loss & bending losses for two different wavelengths in plastic Fiber provided with the kit.
 
 ---
+
 ## EQUIPMENTS REQUIRED
-- FOM-1A module, Optical patch cords.
-- FOM-1B module, Optical patch cords.
----
-## PROCEDURE for LED CHARACTERISTICS
-- Make sure that the FOM-1A module is OFF.
-- Keep the intensity control plot fully anticlockwise.
-- Keep signal selector switch on CW position.
-- Turn ON the FOM-1A module. The current display should show 00.0 and the voltage display should show the garbage value.
-- Turn the intensity control pot slightly in the clockwise direction, until the current display shows 00.1 mA.
-- Record the current in mA and the corresponding voltage in volts.
-- Repeat the procedure for current readings in steps of 00.1 mA upto the 45mA. Record the current in mA and the corresponding voltage in volts.
-- Plot the graph for current (mA) vs Voltage (V).
-- Find out the Threshold Current \(I_th\) in mA from the I-V graph.
-## PROCEDURE for LASER CHARACTERISTICS
-- Make sure that the FOM-1B module is OFF.
-- Keep the intensity control plot fully anticlockwise.
-- Keep signal selector switch on CW position.
-- Turn ON the FOM-1B module. The current display should show 00.0 and the voltage display should show the garbage value.
-- Turn the intensity control pot slightly in the clockwise direction, until the current display shows 00.1 mA.
-- Record the current in mA and the corresponding voltage in volts.
-- Repeat the procedure for current readings in steps of 00.1 mA upto the 45mA. Record the current in mA and the corresponding voltage in volts.
-- Plot the graph for current (mA) vs Voltage (V).
-- Find out the Threshold Current \(I_th\) in mA from the I-V graph.
+- Link-B Kit with power supply  
+- Patch chords  
+- 20MHz Dual Channel Oscilloscope  
+- 1 MHz Function Generator  
+- 1 Meter Fiber Cable  
 
 ---
+
 ## THEORY
-In an optical fiber communication system, the electrical signal is first converted into an optical signal using an **E/O conversion device** such as an LED. The optical signal is transmitted through the fiber and then retrieved in its original electrical form using an **O/E conversion device** such as a photo detector.
+Optical Fibers are available in different varieties of materials. These materials are usually selected by taking into account their absorption characteristics for different wavelengths of light.  
 
-Key points:
-- **LEDs**:  
-  - Emitters vary due to chip fabrication technologies.  
-  - Important parameters: peak wavelength, conversion efficiency, optical rise/fall times, max forward current, forward voltage.  
-  - Linear optical output with respect to forward current in a certain region.  
+Since the signal in Optical Fiber is transmitted in the form of light (different in nature from electrons), one has to consider the interaction of matter with radiation to study the losses in fiber.  
 
-- **Photodetectors**:  
-  - Types: photoconductive, photovoltaic, transistor-type, diode-type.  
-  - Important parameters: response time, wavelength sensitivity, responsivity.  
+- **Propagation Loss:**  
+  - As light propagates from one end of Fiber to another, part of it is absorbed in the material (absorption loss).  
+  - Some light is reflected back or scattered due to impurity particles, contributing to signal loss.  
+  - Plastic Fibers typically have higher loss (~180 dB/Km).  
 
-- **Numerical Aperture (NA)**:  
-  - Defines the acceptance cone of the fiber.  
-  - Light must enter within this cone to be transmitted properly; otherwise, it refracts out of the core.  
-
----
-## Circuit diagram
-
-
-<img width="1200" height="1600" alt="LED" src="https://github.com/user-attachments/assets/63eb3148-1b18-48c6-9fc4-655e38172f32" />
+- **Bending Loss:**  
+  - Losses occur when the angle of incidence condition is violated, causing refraction.  
+  - Smaller radius of curvature → higher loss.  
+  - Other losses occur due to coupling at LED and photo detector ends.  
 
 ---
 
-## TABULATION LED Characteristics (850 nm)
+## PROCEDURE
 
-| Forward Voltage \(V_f\) (V) | Forward Current \(I_f\) (mA) |
-|-----------------------------|------------------------------|
-|                             |                              |
-|                             |                              |
-|                             |                              |
+1. Connect the power supply with proper polarity to the kit link-B and switch it on.  
+2. Keep all Switch Faults in **OFF** position.  
+3. Set switch **SW8 → TX position**.  
+4. Set switch **SW9 → TX1 position**.  
+5. Set Jumper **JP5 → +12V position**.  
+6. Short Jumpers **JP6, JP9, JP10**.  
+7. Set Jumper **JP8 → sine position**.  
+8. Keep Intensity control pot **P2 → minimum position**.  
+9. Feed ~2Vpp sinusoidal signal of 1 KHz from function generator to **IN post of Analog Buffer**.  
 
-<img width="1200" height="1600" alt="Laser" src="https://github.com/user-attachments/assets/2c3bfdae-b491-4496-8090-f404c79241db" />
+10. Connect **OUT of Analog Buffer → TX IN of Transmitter**.  
+11. Loosen cap of **SFH756V (660nm)**, insert 1m fiber, then tighten.  
+12. Connect other end of fiber to **SFH350V (Photo Transistor Detector)** carefully.  
+13. Observe detected signal at **ANALOG OUT** on oscilloscope. Adjust **P2** so signal amplitude = 2Vpp.  
 
-## TABULATION LASER Characteristics (1310 nm)
+14. Measure peak value at ANALOG OUT = **V1**.  
+15. Replace 1m fiber with 3m fiber (no other changes). Measure peak value = **V2**.  
 
- <img width="1204" height="1600" alt="image" src="https://github.com/user-attachments/assets/c52a2a56-63eb-493a-b7f9-0806bef8ca7e" />
+**Formula:**  
+<img width="758" height="50" alt="image" src="https://github.com/user-attachments/assets/3ec6183f-3031-4862-bb34-9f59c7e29fa3" />
 
----
+Where:  
+- \(a\) = attenuation (nepers/meter)  
+- \(L1\) = fiber length for V1  
+- \(L2\) = fiber length for V2  
 
-## MODEL GRAPH
-<img width="1522" height="1600" alt="image" src="https://github.com/user-attachments/assets/9422b491-9309-4f2d-938c-5f4fc0a66008" />
+This \(a\) is for **660nm wavelength**.  
 
 
----
+### For 950nm Wavelength
+1. Set switch **SW9 → TX2 position**.  
+2. Set Jumper **JP7 → +12V position**.  
+3. Remove fiber from SFH756V (660nm) & SFH350V.  
+4. Insert 1m fiber between **SFH450V (950nm)** & **SFH350V**.  
+5. Observe detected signal at ANALOG OUT.  
+6. Measure peak value = **V1**.  
+7. Replace 1m fiber with 3m fiber. Measure peak value = **V2**.  
+
+**Formula:**  
+<img width="758" height="50" alt="image" src="https://github.com/user-attachments/assets/56fbe9d6-9bff-460b-b04b-d2a73d0c3cd1" />
+
+
+This \(a\) is for **950nm wavelength**.  
+8. Compare attenuation values for 660nm and 950nm.  
+
+
+## MEASUREMENT OF BENDING LOSSES
+1. Remove fiber from SFH450V (950nm) & SFH350V.  
+2. Insert 1m fiber between **SFH756V (660nm)** & **SFH350V**.  
+3. Bend fiber in a loop and measure amplitude of received signal.  
+4. Reduce loop diameter gradually to ~2 cm (not less than 1 cm).  
+5. Record output voltage readings.  
+6. Plot graph: **Received signal amplitude vs. Loop diameter**.  
+
+
+## TABULATION
+
+<img width="1154" height="1600" alt="image" src="https://github.com/user-attachments/assets/84050493-514a-4109-a116-c22a90973535" />
+
+<img width="784" height="1280" alt="image" src="https://github.com/user-attachments/assets/fff8267e-a55c-4aa8-8ae4-d204affaa49b" />
+
+
 
 ## RESULT
-- The VI characteristics of the fiber optic LED and LASER were studied.  
-
+- Propagation loss and bending losses for **660nm** and **950nm** wavelengths were measured.  
+- Attenuation values compared and bending loss characteristics plotted.
+- 
